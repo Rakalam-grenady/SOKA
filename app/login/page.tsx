@@ -33,7 +33,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="fond-login flex min-h-screen items-center justify-center px-4 text-white">
+    <main className="fond-login flex flex-col min-h-screen items-center justify-center px-4 text-white">
       <div className="w-full max-w-sm rounded-lg border border-white/10 bg-[#0d0d1a]/55 p-5 shadow-sm backdrop-blur">
         <div className="mb-8 text-center">
           <img src="/Image/logo-soka.png" alt="Logo du tournoi" className="mx-auto size-40" />
@@ -76,6 +76,13 @@ export default function LoginPage() {
           Acces reserve aux administrateurs
         </p>
       </div>
+
+
+      <Button variant="boord" type="submit" className="w-full mt-4" disabled={loading}>
+        <a href={ROUTES.HOME}>Retour à l'accueil</a>
+      </Button>
+
+
     </main>
   );
 }

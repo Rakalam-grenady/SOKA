@@ -8,6 +8,69 @@ type PublicTeam = Pick<Team, "id" | "nom" | "created_at"> & {
   players: Player[];
 };
 
+const pitchPositions = [
+  { left: "50%", top: "25%" },
+  { left: "27%", top: "50%" },
+  { left: "73%", top: "50%" },
+  { left: "36%", top: "80%" },
+  { left: "64%", top: "80%" },
+];
+
+function TeamPitch({ players }: { players: Player[] }) {
+  const visiblePlayers = players.slice(0, 5);
+  const extraPlayers = players.slice(5);
+
+  return (
+    <div className="grid gap-3">
+      <div className="relative h-[300px] overflow-hidden rounded-lg border border-white/10 bg-[#14532d] sm:h-[340px]">
+        <div className="absolute inset-3 rounded-lg border border-white/35" />
+        <div className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30" />
+        <div className="absolute left-0 top-1/2 h-px w-full bg-white/25" />
+        <div className="absolute left-1/2 top-3 h-12 w-24 -translate-x-1/2 rounded-b-lg border border-t-0 border-white/30" />
+        <div className="absolute bottom-3 left-1/2 h-12 w-24 -translate-x-1/2 rounded-t-lg border border-b-0 border-white/30" />
+
+        {visiblePlayers.map((player, index) => (
+          <div
+            key={player.id}
+            className="absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 text-center"
+            style={pitchPositions[index]}
+          >
+            <div className={`flex size-12 items-center justify-center overflow-hidden rounded-full  ${player.role === 'joueur' ? ' border-1 border-white' : 'border-2 border-yellow-400'} bg-white/15 text-white shadow-lg`}>
+              {player.photo_url ? (
+                <img src={player.photo_url} alt={`${player.prenom} ${player.nom}`} className="size-full object-cover" />
+              ) : (
+                <UserRound className="size-5" />
+              )}
+            </div>
+            <p className="line-clamp-2 max-w-20 rounded-md bg-black/45 px-1.5 py-1 text-[10px] font-semibold leading-tight text-white">
+              {player.prenom} {player.nom}
+            </p>
+          </div>
+        ))}
+
+        {visiblePlayers.length === 0 ? (
+          <div className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-white/70">
+            Aucun joueur affiche.
+          </div>
+        ) : null}
+      </div>
+
+      {extraPlayers.length > 0 ? (
+        <div className="grid gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Autres joueurs</p>
+          <div className="flex flex-wrap gap-2">
+            {extraPlayers.map((player) => (
+              <span key={player.id} className="rounded-full border border-white/10 bg-black/20 px-2 py-1 text-xs text-white">
+                {player.prenom} {player.nom}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default async function VisitorTeamsPage() {
   const supabase = await createClient();
   const [teamsResult, playersResult] = await Promise.all([
@@ -64,34 +127,8 @@ export default async function VisitorTeamsPage() {
                 </div>
               </div>
 
-              <div className="mt-4 grid gap-2">
-                {team.players.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-white/10 p-3 text-sm text-muted-foreground">
-                    Aucun joueur affiche.
-                  </p>
-                ) : (
-                  team.players.map((player) => (
-                    <div key={player.id} className="flex items-center gap-3 rounded-lg border border-white/10 bg-black/20 p-2">
-                      {player.photo_url ? (
-                        <img
-                          src={player.photo_url}
-                          alt={`${player.prenom} ${player.nom}`}
-                          className="size-11 rounded-lg object-cover"
-                        />
-                      ) : (
-                        <div className="flex size-11 items-center justify-center rounded-lg bg-white/10 text-white">
-                          <UserRound className="size-5" />
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-white">
-                          {player.prenom} {player.nom}
-                        </p>
-                        <p className="text-xs text-muted-foreground">{player.role}</p>
-                      </div>
-                    </div>
-                  ))
-                )}
+              <div className="mt-4">
+                <TeamPitch players={team.players} />
               </div>
             </article>
           ))}

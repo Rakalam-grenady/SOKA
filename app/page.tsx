@@ -6,7 +6,7 @@ import { ROUTES } from "@/lib/constants";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#080808] px-4 py-8 text-white">
+    <main className="min-h-screen fond-login px-4 py-8 text-white">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-4xl flex-col justify-center gap-6">
         <section>
           <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Tournoi Foot</p>
@@ -18,7 +18,7 @@ export default function Home() {
 
         <section className="grid gap-3 sm:grid-cols-2">
           <Link href={ROUTES.LOGIN} className="block">
-            <article className="h-full rounded-lg border border-white/10 bg-[#101010] p-5 transition-colors hover:border-white/25 hover:bg-[#151515]">
+            <article className="h-full rounded-lg border border-white/10 bg-[#0d0d1a]/55 p-5 shadow-sm backdrop-blur">
               <div className="flex size-11 items-center justify-center rounded-lg bg-white/10">
                 <Shield className="size-5" />
               </div>
@@ -33,7 +33,7 @@ export default function Home() {
           </Link>
 
           <Link href={ROUTES.VISITOR.ROOT} className="block">
-            <article className="h-full rounded-lg border border-white/10 bg-[#101010] p-5 transition-colors hover:border-white/25 hover:bg-[#151515]">
+            <article className="h-full rounded-lg border border-white/10 bg-[#0d0d1a]/55 p-5 shadow-sm backdrop-blur ">
               <div className="flex size-11 items-center justify-center rounded-lg bg-white/10">
                 <UsersRound className="size-5" />
               </div>

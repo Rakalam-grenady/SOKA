@@ -1,10 +1,16 @@
 import Link from "next/link";
-import { GitBranch, Medal, Table2, Trophy, UsersRound } from "lucide-react";
+import { GitBranch, Medal, Radio, Table2, Trophy, UsersRound } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
 import { ROUTES } from "@/lib/constants";
 
 const cards = [
+  {
+    href: ROUTES.VISITOR.LIVE,
+    title: "Live",
+    description: "Match actuellement lance par l'admin.",
+    icon: Radio,
+  },
   {
     href: ROUTES.VISITOR.TEAMS,
     title: "Equipes",
@@ -64,10 +70,7 @@ export default async function VisitorDashboardPage() {
           <p className="text-xs text-muted-foreground">Matchs</p>
           <p className="mt-1 text-2xl font-semibold text-white">{matchCount ?? 0}</p>
         </div>
-        <div className="rounded-lg border border-white/10 bg-[#101010] p-4">
-          <p className="text-xs text-muted-foreground">Etat</p>
-          <p className="mt-1 text-sm font-semibold text-white">{state?.status ?? "setup"}</p>
-        </div>
+        
       </section>
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

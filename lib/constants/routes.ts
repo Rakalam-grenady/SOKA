@@ -21,6 +21,7 @@ export const ROUTES = {
   },
   VISITOR: {
     ROOT: '/visiteur',
+    LIVE: '/visiteur/live',
     TEAMS: '/visiteur/equipes',
     POOLS: '/visiteur/poules',
     STANDINGS: '/visiteur/classements',
